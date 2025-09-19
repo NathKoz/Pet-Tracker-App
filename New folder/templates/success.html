@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PetApp - Success</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="navbar">
+      <a href="{{ url_for('index') }}">🏠 Home</a>
+      <a href="{{ url_for('add_pet') }}">➕ Add Pet</a>
+      <a href="{{ url_for('view_pets') }}">📋 View Pets</a>
+    </div>
+
+    <div class="container">
+      <h1>✅ Pet Saved!</h1>
+      <p>{{ name }}’s data has been saved successfully.</p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PetApp - Add Pet</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="navbar">
+      <a href="{{ url_for('index') }}">🏠 Home</a>
+      <a href="{{ url_for('add_pet') }}">➕ Add Pet</a>
+    </div>
+
+    <div class="container">
+      <h1>Enter Your Pet’s Data</h1>
+
+      {% with messages = get_flashed_messages() %} {% if messages %}
+      <ul>
+        {% for msg in messages %}
+        <li>{{ msg }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %} {% endwith %}
+
+      <form method="POST">
+        <label>Name:</label>
+        <input type="text" name="name" />
+
+        <label>Type:</label>
+        <input type="text" name="type" />
+
+        <label>Year of Birth:</label>
+        <input type="number" name="year" min="2000" max="{{ current_year }}" />
+
+        <label>Weight (kg):</label>
+        <input type="number" step="0.01" name="weight" />
+
+        <button type="submit">Save Pet</button>
+      </form>
+    </div>
+  </body>
+</html>
